@@ -257,6 +257,12 @@ def main():
     crawl_p.add_argument("directory", help="Path to Screaming Frog export directory")
 
     sub.add_parser("alerts", help="Show active alerts")
+    sub.add_parser("demo", help="Seed demo data (no API keys needed)")
+    sub.add_parser("setup", help="Run setup wizard & test all API connections")
+    sub.add_parser("audit-sitemap", help="Audit all pages via sitemap (no Screaming Frog needed)")
+    sub.add_parser("generate-schema", help="Generate JSON-LD schema for all location pages")
+    sub.add_parser("generate-meta", help="Generate bulk title tags & meta descriptions")
+    sub.add_parser("seed-keywords", help="Seed 150+ car rental keyword library")
 
     ask_p = sub.add_parser("ask", help="Ask the AI copilot")
     ask_p.add_argument("question", help='Question in quotes, e.g. "What are our top opportunities?"')
@@ -265,6 +271,34 @@ def main():
     sub.add_parser("schedule", help="Start the scheduler (daily pulls + weekly agent)")
 
     args = parser.parse_args()
+
+    def cmd_demo(args):
+        init_db()
+        from data.seed_demo import main as seed_main
+        seed_main()
+
+    def cmd_setup(args):
+        from core.setup_wizard import run_all_tests
+        run_all_tests()
+
+    def cmd_audit_sitemap(args):
+        from intelligence.sitemap_auditor import audit_site, print_audit_summary
+        results = audit_site()
+        print_audit_summary(results)
+
+    def cmd_generate_schema(args):
+        from intelligence.schema_toolkit import export_schemas_to_file
+        export_schemas_to_file("exports/schemas")
+
+    def cmd_generate_meta(args):
+        from intelligence.meta_generator import generate_meta_tags, export_to_csv
+        results = generate_meta_tags()
+        path = export_to_csv(results)
+        print(f"✅ {len(results)} meta tags generated → {path}")
+
+    def cmd_seed_keywords(args):
+        from data.keyword_seeds import load_seeds
+        load_seeds()
 
     commands = {
         "init": cmd_init,
@@ -279,6 +313,12 @@ def main():
         "ask": cmd_ask,
         "dashboard": cmd_dashboard,
         "schedule": cmd_schedule,
+        "demo": cmd_demo,
+        "setup": cmd_setup,
+        "audit-sitemap": cmd_audit_sitemap,
+        "generate-schema": cmd_generate_schema,
+        "generate-meta": cmd_generate_meta,
+        "seed-keywords": cmd_seed_keywords,
     }
 
     if args.command in commands:
