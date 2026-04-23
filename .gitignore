@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+*.env.local
+
+# Database
+data/seo_brain.db
+data/seo_brain.db-wal
+data/seo_brain.db-shm
+data/raw/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Exports & logs
+exports/
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Streamlit
+.streamlit/secrets.toml

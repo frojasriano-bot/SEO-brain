@@ -1,0 +1,61 @@
+brand:
+  name: "Blue Car Rental"
+  domain: "bluecarrental.com"
+  primary_market: "UK"
+  markets: ["UK", "ES", "PT", "GR", "MT", "CY", "HR"]
+  languages: ["en", "es", "pt", "el"]
+  currency: "GBP"
+
+targets:
+  top_competitors:
+    - "rentalcars.com"
+    - "sixt.co.uk"
+    - "europcar.co.uk"
+    - "hertz.co.uk"
+    - "enterprise.co.uk"
+  key_location_hubs:
+    - "malaga"
+    - "alicante"
+    - "barcelona"
+    - "tenerife"
+    - "faro"
+    - "lisbon"
+    - "rhodes"
+    - "heraklion"
+
+opportunity_scoring:
+  weights:
+    revenue_potential: 0.35
+    ranking_gap: 0.25
+    competition_gap: 0.20
+    intent_score: 0.15
+    effort_penalty: 0.05
+  thresholds:
+    quick_win_max_difficulty: 40
+    high_value_min_volume: 500
+    priority_max_position: 20
+
+data_collection:
+  gsc_lookback_days: 90
+  ga4_lookback_days: 90
+  semrush_database: "uk"
+  crawl_schedule: "0 3 * * 1"     # Monday 3am
+  pull_schedule: "0 6 * * *"       # Daily 6am
+
+review_mining:
+  min_review_length: 50
+  sentiment_threshold: 0.3
+  topic_clusters: 20
+  languages: ["en"]
+
+alerts:
+  position_drop_threshold: 3        # alert if drops more than 3 positions
+  traffic_drop_threshold: 0.15      # alert if drops >15%
+  crawl_error_threshold: 50         # alert if >50 new errors
+
+reporting:
+  weekly_report_day: "monday"
+  weekly_report_time: "07:00"
+  recipients:
+    - email: ""                      # fill in team emails
+  slack_enabled: false
